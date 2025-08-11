@@ -1,10 +1,11 @@
 const jwt = require('jsonwebtoken');
 
 module.exports = function(req, res, next) {
-  const token = req.cookies.token; // Vamos usar cookies para armazenar o token
+  const token = req.cookies.token;
 
   if (!token) {
-    return res.status(401).redirect('/login'); // Não autorizado, redireciona para login
+    // AQUI ESTÁ A CORREÇÃO: Mudar de '/login' para '/auth/login'
+    return res.status(401).redirect('/auth/login'); // Não autorizado, redireciona para a URL correta
   }
 
   try {
@@ -12,6 +13,7 @@ module.exports = function(req, res, next) {
     req.user = decoded.user;
     next();
   } catch (err) {
-    res.status(401).redirect('/login');
+    // E AQUI TAMBÉM: Mudar de '/login' para '/auth/login'
+    res.status(401).redirect('/auth/login');
   }
 };
