@@ -1,0 +1,61 @@
+<%- include('partials/header') %>
+
+<div class="dashboard-header">
+    <h2>Painel de Controle</h2>
+    <a href="/auth/logout" class="logout-btn">Sair</a>
+</div>
+
+<div class="dashboard-section">
+    <h3>Atualizar Contagem Regressiva</h3>
+    <form class="dashboard-form" action="/memories/countdown/update" method="POST">
+        <div class="form-group">
+            <label for="countdown-title-input">Título da Contagem</label>
+            <input type="text" id="countdown-title-input" name="title" value="<%= countdown.title %>" required>
+        </div>
+        <div class="form-group">
+            <label for="targetDate">Data Alvo</label>
+            <input type="datetime-local" id="targetDate" name="targetDate" value="<%= countdown.targetDate.toISOString().substring(0, 16) %>" required>
+        </div>
+        <button type="submit">Atualizar Contagem</button>
+    </form>
+</div>
+
+
+<div class="dashboard-section">
+    <h3>Adicionar Nova Memória</h3>
+    <form class="dashboard-form" action="/memories/create" method="POST" enctype="multipart/form-data">
+        <div class="form-group">
+            <label for="title-input">Título</label>
+            <input type="text" id="title-input" name="title" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="memoryDate">Data da Memória</label>
+            <input type="date" id="memoryDate" name="memoryDate" required>
+        </div>
+
+        <div class="form-group">
+            <label for="text">Texto da Memória</label>
+            <textarea id="text" name="text" rows="4" required></textarea>
+        </div>
+        <div class="form-group">
+            <label for="media">Fotos ou Vídeos (selecione vários)</label>
+            <input type="file" id="media" name="media" accept="image/*,video/mp4" required multiple>
+        </div>
+        <button type="submit">Postar Memória</button>
+    </form>
+</div>
+
+<div class="dashboard-section">
+    <h3>Memórias Postadas</h3>
+    <% memories.forEach(memory => { %>
+        <div class="memory-list-item">
+            <p><%= memory.title %> - <%= new Date(memory.memoryDate).toLocaleDateString('pt-BR') %></p>
+            <form action="/memories/<%= memory.id %>/delete" method="POST" onsubmit="return confirm('Tem certeza que quer apagar esta memória?');">
+                <button type="submit" class="delete-btn">Apagar</button>
+            </form>
+        </div>
+    <% }) %>
+</div>
+
+<%- include('partials/footer') %>

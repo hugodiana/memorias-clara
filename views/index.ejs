@@ -1,0 +1,44 @@
+<%- include('partials/header') %>
+
+<div class="countdown-container">
+    <h2 id="countdown-title"><%= countdown.title %></h2>
+    <div id="countdown" data-target-date="<%= countdown.targetDate.toISOString() %>">
+        Carregando...
+    </div>
+</div>
+
+<div class="timeline">
+    <% memories.forEach(memory => { %>
+        <div class="timeline-item">
+            <div class="timeline-date"><%= new Date(memory.memoryDate).toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' }) %></div>
+            <div class="timeline-content">
+                <h3><%= memory.title %></h3>
+                
+                <% if (memory.author && memory.author.name) { %>
+                    <p class="author-tag">Escrito por: <%= memory.author.name %></p>
+                <% } %>
+                
+                <p><%= memory.text %></p>
+                <div class="media-gallery">
+                    <% memory.media.forEach(mediaFile => { %>
+                        <% if (mediaFile.mediaType === 'image') { %>
+                            <img src="<%= mediaFile.url %>" alt="<%= memory.title %>">
+                        <% } else { %>
+                            <video controls>
+                                <source src="<%= mediaFile.url %>" type="video/mp4">
+                                Seu navegador não suporta vídeos.
+                            </video>
+                        <% } %>
+                    <% }) %>
+                </div>
+            </div>
+        </div>
+    <% }) %>
+    </div>
+
+    <% if (memories.length === 0) { %>
+        <p class="empty-message">Nenhuma memória postada ainda. Volte em breve!</p>
+    <% } %>
+</div>
+
+<%- include('partials/footer') %>
