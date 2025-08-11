@@ -19,18 +19,27 @@
                 <% } %>
                 
                 <p><%= memory.text %></p>
-                <div class="media-gallery">
-                    <% memory.media.forEach(mediaFile => { %>
-                        <% if (mediaFile.mediaType === 'image') { %>
-                            <img src="<%= mediaFile.url %>" alt="<%= memory.title %>">
-                        <% } else { %>
-                            <video controls>
-                                <source src="<%= mediaFile.url %>" type="video/mp4">
-                                Seu navegador não suporta vídeos.
-                            </video>
-                        <% } %>
-                    <% }) %>
-                </div>
+
+                <% if (memory.imageUrls && memory.imageUrls.length > 0) { %>
+                    <div class="media-gallery">
+                        <% memory.imageUrls.forEach(url => { %>
+                            <img src="<%= url %>" alt="<%= memory.title %>">
+                        <% }) %>
+                    </div>
+                <% } %>
+                
+                <% if (memory.youtubeVideoId) { %>
+                    <div class="youtube-player">
+                        <iframe 
+                            width="560" 
+                            height="315" 
+                            src="https://www.youtube.com/embed/<%= memory.youtubeVideoId %>" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                <% } %>
             </div>
         </div>
     <% }) %>

@@ -6,20 +6,34 @@
 </div>
 
 <div class="dashboard-section">
-    <h3>Atualizar Contagem Regressiva</h3>
-    <form class="dashboard-form" action="/memories/countdown/update" method="POST">
+    <h3>Adicionar Nova Memória</h3>
+    <form class="dashboard-form" action="/memories/create" method="POST" enctype="multipart/form-data">
         <div class="form-group">
-            <label for="countdown-title-input">Título da Contagem</label>
-            <input type="text" id="countdown-title-input" name="title" value="<%= countdown.title %>" required>
+            <label for="title-input">Título</label>
+            <input type="text" id="title-input" name="title" required>
         </div>
         <div class="form-group">
-            <label for="targetDate">Data Alvo</label>
-            <input type="datetime-local" id="targetDate" name="targetDate" value="<%= countdown.targetDate.toISOString().substring(0, 16) %>" required>
+            <label for="memoryDate">Data da Memória</label>
+            <input type="date" id="memoryDate" name="memoryDate" required>
         </div>
-        <button type="submit">Atualizar Contagem</button>
+        <div class="form-group">
+            <label for="text">Texto da Memória</label>
+            <textarea id="text" name="text" rows="4" required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="images">Fotos (selecione várias)</label>
+            <input type="file" id="images" name="images" accept="image/*" multiple>
+        </div>
+
+        <div class="form-group">
+            <label for="youtubeUrl">Link do Vídeo no YouTube (Opcional)</label>
+            <input type="text" id="youtubeUrl" name="youtubeUrl" placeholder="Cole o link do YouTube aqui">
+        </div>
+
+        <button type="submit">Postar Memória</button>
     </form>
 </div>
-
 
 <div class="dashboard-section">
     <h3>Adicionar Nova Memória</h3>
